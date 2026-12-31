@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AVIATOR PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d16;color:white;
+ font-family:Arial,sans-serif;padding:20px
+}
+.app{max-width:460px;margin:auto}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:15px 0 25px
+}
+.logo{font-size:25px;font-weight:900;color:#ff4055}
+.status{font-size:11px;color:#40dfa0}
+.card{
+ background:linear-gradient(145deg,#1a2332,#111722);
+ border:1px solid #303d50;border-radius:18px;
+ padding:22px;margin-bottom:18px;
+ box-shadow:0 10px 30px #0005
+}
+.label{
+ color:#9aa9bd;font-size:11px;
+ letter-spacing:2px;text-align:center
+}
+.timer{
+ text-align:center;font-size:48px;
+ font-weight:bold;margin:17px
+}
+.progress{height:5px;background:#303a4a;border-radius:8px}
+#bar{height:5px;background:#ff4055;width:100%;
+ border-radius:8px;transition:width 1s}
+.multiplier{
+ text-align:center;font-size:65px;
+ font-weight:900;color:#3de5a0;
+ margin:25px 0;animation:glow 2s infinite alternate
+}
+@keyframes glow{
+ from{text-shadow:0 0 5px #3de5a0}
+ to{text-shadow:0 0 25px #3de5a0}
+}
+button{
+ width:100%;padding:17px;border:0;border-radius:12px;
+ background:linear-gradient(110deg,#ff4055,#b71834);
+ color:white;font-weight:bold;font-size:15px;
+ cursor:pointer
+}
+button:active{transform:scale(.97)}
+.history{
+ display:flex;justify-content:space-between;
+ align-items:center;background:#202b3b;
+ padding:14px;border-radius:10px;margin-top:9px
+}
+.value{color:#3de5a0;font-weight:bold}
+.badge{font-size:10px;color:#e9b85e}
+.notice{
+ color:#8796aa;text-align:center;
+ font-size:10px;line-height:1.6;margin-top:20px
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+ <div class="logo">✈ AVIATOR PRO</div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<div class="card">
+ <div class="label">NEXT SIGNAL TIMER</div>
+ <div class="timer" id="timer">00:15</div>
+ <div class="progress"><div id="bar"></div></div>
+</div>
+
+<div class="card">
+ <div class="label">MULTIPLIER SIGNAL</div>
+ <div class="multiplier" id="signal">--.--x</div>
+ <div class="label" id="state">READY TO GENERATE</div>
+</div>
+
+<button onclick="generate()">⚡ GENERATE SIGNAL</button>
+
+<div class="card" style="margin-top:20px">
+ <div class="label">SIGNAL HISTORY</div>
+ <div id="history"></div>
+</div>
+
+<div class="notice">
+ AVIATOR PRO SIGNAL SIMULATOR<br>
+ Values are randomly generated and are not
+ predictions of actual game outcomes.
+</div>
+
+</div>
+
+<script>
+let seconds=15;
+let history=[];
+
+function generate(){
+ let value=(1.2+Math.random()*7.8).toFixed(2);
+ let time=new Date().toLocaleTimeString();
+
+ let signal=document.getElementById('signal');
+ signal.textContent=value+'x';
+ signal.style.animation='none';
+ void signal.offsetWidth;
+ signal.style.animation='glow 2s infinite alternate';
+
+ document.getElementById('state').textContent=
+ 'SIMULATED SIGNAL GENERATED';
+
+ history.unshift({value,time});
+ history=history.slice(0,10);
+
+ let el=document.getElementById('history');
+ el.innerHTML='';
+
+ history.forEach(item=>{
+  let row=document.createElement('div');
+  row.className='history';
+
+  let v=document.createElement('b');
+  v.className='value';
+  v.textContent=item.value+'x';
+
+  let t=document.createElement('span');
+  t.textContent=item.time;
+
+  let b=document.createElement('span');
+  b.className='badge';
+  b.textContent='SIMULATED';
+
+  row.append(v,t,b);
+  el.appendChild(row);
+ });
+
+}
+
+setInterval(()=>{
+ seconds--;
+ document.getElementById('timer').textContent=
+ '00:'+String(seconds).padStart(2,'0');
+
+ document.getElementById('bar').style.width=
+ (seconds/15*100)+'%';
+
+ if(seconds<=0){
+  seconds=15;
+  generate();
+ }
+},1000);
+</script>
+</body>
+</html>
